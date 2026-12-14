@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>outsidetat - тату екб</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#010101;
+  --bg-top:#161616;
+  --light:#dbddda;
+  --blue:#6b80cc;
+  --coral:#de5570;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--bg);color:var(--light);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+
+/* ---------- ВЕРХНЕЕ ИЗОБРАЖЕНИЕ ---------- */
+.top-img{position:relative;width:1467px;max-width:100%;margin:0 auto;aspect-ratio:1467/440;display:block}
+.top-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+
+/* ---------- FULL-BLEED ---------- */
+.bleed{position:relative;width:100%;display:block;aspect-ratio:var(--ar,16/5);background:var(--bg);margin-top:20px}
+.bleed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---------- СЛОТЫ ---------- */
+.img-slot{position:relative;width:100%;aspect-ratio:var(--ar,4/1);display:block}
+.img-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:var(--fit,cover);display:block}
+
+/* ---------- PRE-HERO ---------- */
+.pre-hero{background:var(--bg-top);margin-top:0}
+.hero-sub{font-size:22px;font-weight:600;letter-spacing:.45em;text-indent:.45em;margin-top:0;text-align:center;color:var(--light)}
+.circles{display:flex;justify-content:center;align-items:flex-start;gap:20px;flex-wrap:wrap;margin:26px 0 6px}
+.circ{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:var(--light)}
+.dot{position:relative;width:52px;height:52px;border-radius:50%;border:1px solid rgba(219,221,218,.6);box-shadow:0 0 0 1px rgba(219,221,218,.25);overflow:hidden;display:grid;place-items:center;transition:transform .25s ease,border-color .25s ease}
+.dot .dot-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.dot .icon{position:relative;z-index:1;color:var(--coral);display:grid;place-items:center;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+.dot .icon svg{width:24px;height:24px}
+.dot .icon.rub{font-size:22px;font-weight:700;color:var(--coral);line-height:1}
+.circ:hover .dot{transform:translateY(-3px);border-color:var(--coral)}
+.circ span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+
+/* ---------- СЕКЦИИ ---------- */
+.sec{margin-top:56px}
+.sec-title{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--coral);margin-bottom:18px;text-align:center}
+
+/* ---------- РАБОТЫ ---------- */
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-bottom:50px}
+.works .img-slot{--ar:3/4;cursor:pointer}
+.works .img-slot:hover img{opacity:.85}
+.works .img-slot img{transition:opacity .2s}
+
+/* ---------- ЦЕНЫ: изображение 110px + заголовок поверх ---------- */
+.price-hero{position:relative;width:100%;height:110px;background:var(--bg);margin-top:56px;margin-bottom:50px}
+.price-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.price-hero .sec-title{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;z-index:1}
+
+/* ---------- ЦЕНЫ: сетка по макету ---------- */
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.price-col{display:flex;flex-direction:column;gap:12px;margin-left:-10px}
+.price-item{display:flex;flex-direction:column;align-items:flex-start;padding-left:10px}
+.price-item .item-img{position:relative;width:90%;aspect-ratio:3/4;margin-bottom:10px;overflow:hidden}
+.price-item .item-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.price-item .item-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin-bottom:4px}
+.price-item .item-price{font-size:13px;font-weight:700;color:var(--blue)}
+
+/* Блок сеанс - плашка с изображением 400x1008, текст поверх по центру слева */
+.price-session{position:relative;width:100%;aspect-ratio:400/1008;overflow:hidden}
+.price-session .session-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.price-session .session-content{position:absolute;top:calc(50% - 50px);left:16px;right:16px;transform:translateY(-50%);z-index:2;text-align:left}
+.price-session .session-title{font-size:13px;font-weight:700;color:var(--light);margin-bottom:4px;letter-spacing:.05em}
+.price-session .session-time{font-size:14px;font-weight:700;color:var(--light);margin-bottom:6px}
+.price-session .session-price{font-size:15px;font-weight:800;color:var(--blue);margin-bottom:10px}
+.price-session .session-note{font-size:10px;line-height:1.5;color:var(--light);opacity:.85}
+
+.price-note{padding:18px 0;font-size:12px;font-weight:400;line-height:1.6;color:var(--light);opacity:.85}
+.price-note b{color:var(--light);font-weight:600}
+.price-wrap{padding-bottom:50px}
+
+/* ---------- ПЛАШКИ 1x3 ---------- */
+.cards-section{position:relative;margin-top:40px;padding:26px 0 40px}
+.cards-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.cards-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.cards{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+.card{position:relative;overflow:hidden;border:1px solid rgba(219,221,218,.14);min-height:var(--h,300px);margin-top:var(--mt,0);display:block;text-decoration:none;color:var(--light)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.card:hover img{transform:scale(1.03)}
+.card .ovl{position:relative;z-index:2;height:100%;text-shadow:none}
+.card .ovl .big{font-size:clamp(18px,5.4vw,38px);font-weight:800;line-height:1.05;margin-bottom:6px}
+.card .ovl .note{font-size:clamp(8px,2.4vw,11px);letter-spacing:.12em;text-transform:uppercase;line-height:1.6}
+.card .ovl .small{font-size:clamp(7px,2vw,9px);letter-spacing:.08em;text-transform:uppercase;line-height:1.5;opacity:.8;margin-top:4px}
+
+.card1{--h:300px;--mt:50px}
+.card1 .ovl{display:flex;flex-direction:column;align-items:flex-end;text-align:right;padding:16px 14px;justify-content:flex-end}
+.card1 .ovl .big{color:var(--blue)}
+
+.card2{--h:380px;--mt:0}
+.card2 .ovl .big{position:absolute;left:14px;right:14px;top:60px;font-size:clamp(28px,7.5vw,52px)}
+.card2 .ovl .note{position:absolute;left:14px;right:14px;top:calc(60px + clamp(28px,7.5vw,52px) + 6px);font-size:clamp(7px,2.1vw,9px);letter-spacing:.1em}
+.card2 .ovl .small{position:absolute;left:14px;right:14px;top:200px}
+
+.card3{--h:250px;--mt:14px}
+.card3 .ovl .big{position:absolute;left:14px;right:14px;top:150px;color:var(--blue);font-size:clamp(12px,3.4vw,20px);font-weight:700;line-height:1.15}
+.card3 .ovl .small{position:absolute;left:14px;right:14px;top:200px;font-size:clamp(6px,1.8vw,8px);font-weight:300;color:var(--light)}
+
+/* ---------- ФОРМА ---------- */
+.form-section{background:var(--bg-top);width:100%;padding:56px 0}
+.form{margin-top:0}
+.form-inner{padding:26px 20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px;color:var(--blue)}
+.field input,.field textarea{width:100%;background:var(--bg);border:1px solid rgba(219,221,218,.2);padding:13px 14px;color:var(--light);font-family:inherit;font-size:15px;outline:none;transition:border-color .2s}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--coral)}
+.field.err input,.field.err textarea{border-color:var(--coral)}
+.checkbox-wrap{display:flex;justify-content:center;margin:20px 0 24px}
+.checkbox-field{display:flex;align-items:flex-start;gap:8px;font-size:8px;line-height:1.5;color:rgba(219,221,218,.6);max-width:320px}
+.checkbox-field input[type="checkbox"]{margin-top:1px;accent-color:var(--coral);cursor:pointer;flex-shrink:0;width:12px;height:12px}
+.checkbox-field label{cursor:pointer;text-align:left}
+.checkbox-field a{color:var(--blue);text-decoration:underline}
+.field.err .checkbox-field{color:var(--coral)}
+.btn{width:100%;background:var(--coral);color:var(--bg);border:none;padding:15px;font-family:inherit;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--blue);color:var(--light)}
+.btn:disabled{opacity:.5;cursor:wait}
+.form-alt{text-align:center;margin-top:16px;font-size:12px;opacity:.7}
+.form-alt a{color:var(--blue)}
+
+/* ---------- TOAST ---------- */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120%);max-width:92vw;width:420px;padding:16px 20px;border-radius:8px;font-size:13px;line-height:1.5;text-align:center;z-index:300;opacity:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s ease;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
+.toast.ok{background:var(--blue);color:var(--bg)}
+.toast.err{background:var(--coral);color:var(--bg)}
+.toast .toast-close{position:absolute;top:8px;right:10px;background:transparent;border:none;color:inherit;font-size:18px;cursor:pointer;opacity:.7;line-height:1}
+.toast .toast-close:hover{opacity:1}
+
+/* ---------- ФУТЕР ---------- */
+.footer{margin-top:0;padding-bottom:40px;text-align:center}
+.footer .img-slot{width:min(100%,560px);margin:0 auto;--ar:16/5;--fit:contain}
+.footer-sub{font-size:13px;letter-spacing:.4em;text-indent:.4em;margin-top:10px}
+.footer-tg{display:inline-block;margin-top:22px;color:var(--light);font-size:14px;border-bottom:1px solid var(--coral);text-decoration:none;padding-bottom:3px}
+.footer-tg:hover{color:var(--coral)}
+.legal{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:11px;letter-spacing:.04em}
+.legal a{color:rgba(219,221,218,.55);text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.legal a:hover{color:var(--blue);border-color:var(--blue)}
+.dev{margin-top:14px;font-size:11px;letter-spacing:.06em;opacity:.55}
+.dev a{color:var(--coral);text-decoration:none}
+.dev a:hover{text-decoration:underline}
+
+/* ---------- ЛАЙТБОКС ---------- */
+.lightbox{position:fixed;inset:0;background:rgba(1,1,1,.96);z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;touch-action:none}
+.lightbox.active{display:flex}
+.lb-img{max-width:92vw;max-height:82vh;width:auto;height:auto;object-fit:contain;display:block}
+.lb-count{position:absolute;top:18px;left:20px;font-size:12px;letter-spacing:.1em;opacity:.7}
+.lb-close{position:absolute;top:14px;right:16px;width:36px;height:36px;background:transparent;border:1px solid rgba(219,221,218,.3);color:var(--light);font-size:20px;cursor:pointer;display:grid;place-items:center}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;background:transparent;border:1px solid rgba(219,221,218,.3);color:var(--light);font-size:20px;cursor:pointer;display:grid;place-items:center}
+.lb-prev{left:12px}.lb-next{right:12px}
+
+/* ---------- ДЕСКТОП ---------- */
+@media (min-width:640px){
+  .top-img{width:100%;max-width:640px}
+  .bleed{max-width:640px;margin-left:auto;margin-right:auto}
+  .cards-bg{left:50%;right:auto;transform:translateX(-50%);width:640px}
+  .price-hero{max-width:640px;margin-left:auto;margin-right:auto}
+}
+</style>
+</head>
+<body>
+
+  <div class="pre-hero">
+    <figure class="top-img">
+      <img src="img/outsidetat.webp" alt="outsidetat" onerror="this.style.display='none'">
+    </figure>
+
+    <div class="wrap">
+      <div class="hero-sub">тату екб</div>
+      <nav class="circles">
+        <a class="circ" href="#works">
+          <span class="dot">
+            <img class="dot-bg" src="img/circle-works.webp" alt="" onerror="this.style.display='none'">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.6-9-9c-1.3-3 1-6.5 4.3-6.5C9.5 4.5 11 6 12 7.5 13 6 14.5 4.5 16.7 4.5 20 4.5 22.3 8 21 11c-2 4.4-9 9-9 9z"/></svg></span>
+          </span>
+          <span>Работы</span>
+        </a>
+        <a class="circ" href="#prices">
+          <span class="dot">
+            <img class="dot-bg" src="img/circle-prices.webp" alt="" onerror="this.style.display='none'">
+            <span class="icon rub">₽</span>
+          </span>
+          <span>Цены</span>
+        </a>
+        <a class="circ" href="#zapis">
+          <span class="dot">
+            <img class="dot-bg" src="img/circle-booking.webp" alt="" onerror="this.style.display='none'">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+              </svg>
+            </span>
+          </span>
+          <span>Запись</span>
+        </a>
+      </nav>
+    </div>
+
+    <figure class="bleed" style="--ar:8/5">
+      <img src="img/brand-band.webp" alt="outsidetat tattoo" onerror="this.style.display='none'">
+    </figure>
+  </div>
+
+  <section class="cards-section">
+    <div class="cards-bg">
+      <img src="img/bg-cards.webp" alt="" onerror="this.style.display='none'">
+    </div>
+    <div class="wrap">
+      <div class="cards">
+        <a class="card card1" href="#zapis">
+          <img src="img/card-1.webp" alt="Первое посещение -10%" onerror="this.style.display='none'">
+          <div class="ovl">
+            <div class="note">первое посещение</div>
+            <div class="big">-10%</div>
+          </div>
+        </a>
+        <a class="card card2" href="#zapis">
+          <img src="img/card-2.webp" alt="Акция 2х1" onerror="this.style.display='none'">
+          <div class="ovl">
+            <div class="big">2x1</div>
+            <div class="note">две мини-тату<br>за один сеанс</div>
+            <div class="small">для одного человека</div>
+          </div>
+        </a>
+        <a class="card card3" href="#zapis">
+          <img src="img/card-3.webp" alt="Разработка эскиза бесплатно" onerror="this.style.display='none'">
+          <div class="ovl">
+            <div class="big">Разработка эскиза<br>бесплатно</div>
+            <div class="small">при внесении предоплаты</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="sec" id="works">
+      <h2 class="sec-title">Работы</h2>
+      <div class="works" id="works-grid">
+        <figure class="img-slot" data-i="0"><img src="img/work-01.webp" alt="Работа 01" loading="lazy" onerror="this.style.display='none'"></figure>
+        <figure class="img-slot" data-i="1"><img src="img/work-02.webp" alt="Работа 02" loading="lazy" onerror="this.style.display='none'"></figure>
+        <figure class="img-slot" data-i="2"><img src="img/work-03.webp" alt="Работа 03" loading="lazy" onerror="this.style.display='none'"></figure>
+        <figure class="img-slot" data-i="3"><img src="img/work-04.webp" alt="Работа 04" loading="lazy" onerror="this.style.display='none'"></figure>
+        <figure class="img-slot" data-i="4"><img src="img/work-05.webp" alt="Работа 05" loading="lazy" onerror="this.style.display='none'"></figure>
+        <figure class="img-slot" data-i="5"><img src="img/work-06.webp" alt="Работа 06" loading="lazy" onerror="this.style.display='none'"></figure>
+        <figure class="img-slot" data-i="6"><img src="img/work-07.webp" alt="Работа 07" loading="lazy" onerror="this.style.display='none'"></figure>
+        <figure class="img-slot" data-i="7"><img src="img/work-08.webp" alt="Работа 08" loading="lazy" onerror="this.style.display='none'"></figure>
+        <figure class="img-slot" data-i="8"><img src="img/work-09.webp" alt="Работа 09" loading="lazy" onerror="this.style.display='none'"></figure>
+        <figure class="img-slot" data-i="9"><img src="img/work-10.webp" alt="Работа 10" loading="lazy" onerror="this.style.display='none'"></figure>
+        <figure class="img-slot" data-i="10"><img src="img/work-11.webp" alt="Работа 11" loading="lazy" onerror="this.style.display='none'"></figure>
+        <figure class="img-slot" data-i="11"><img src="img/work-12.webp" alt="Работа 12" loading="lazy" onerror="this.style.display='none'"></figure>
+      </div>
+    </section>
+  </div>
+
+  <!-- ЦЕНЫ -->
+  <div class="price-hero" id="prices">
+    <img src="img/prices.webp" alt="Тату Екатеринбург" onerror="this.style.display='none'">
+    <h2 class="sec-title">Цены</h2>
+  </div>
+
+  <div class="wrap">
+    <div class="price-wrap">
+      <div class="price-grid">
+        <!-- Левая колонка: 5см и 10см -->
+        <div class="price-col">
+          <div class="price-item">
+            <div class="item-img">
+              <img src="img/price-5cm.webp" alt="Тату до 5 см" onerror="this.style.display='none'">
+            </div>
+            <div class="item-title">Тату до 5 см</div>
+            <div class="item-price">от 5000 руб</div>
+          </div>
+          <div class="price-item">
+            <div class="item-img">
+              <img src="img/price-10cm.webp" alt="Тату до 10 см" onerror="this.style.display='none'">
+            </div>
+            <div class="item-title">Тату до 10 см</div>
+            <div class="item-price">от 10000 руб</div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: сеанс - плашка с изображением 400x1008 -->
+        <div class="price-session">
+          <img class="session-bg" src="img/price-session.webp" alt="Сеанс 7 часов" onerror="this.style.display='none'">
+          <div class="session-content">
+            <div class="session-title">сеанс</div>
+            <div class="session-time">7 часов</div>
+            <div class="session-price">15000 руб</div>
+            <div class="session-note">успеем сделать несколько мини-тату или часть большой работы</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="price-note">Точную стоимость назову после обсуждения деталей.</div>
+    </div>
+  </div>
+
+  <section class="form-section">
+    <div class="wrap">
+      <section class="form" id="zapis">
+        <h2 class="sec-title">Запись</h2>
+        <form class="form-inner" id="tattoo-form" novalidate>
+          <div class="field" id="fld-name"><label for="f-name">Имя</label><input id="f-name" name="name" type="text" placeholder="Как к вам обращаться" required></div>
+          <div class="field" id="fld-tg"><label for="f-tg">Telegram</label><input id="f-tg" name="telegram" type="text" placeholder="@username или номер" required></div>
+          <div class="field"><label for="f-comment">Комментарий</label><textarea id="f-comment" name="comment" placeholder="Сюжет, размер, место на теле - по желанию"></textarea></div>
+          <div class="field" id="fld-consent">
+            <div class="checkbox-wrap">
+              <div class="checkbox-field">
+                <input type="checkbox" id="f-consent" name="consent" required>
+                <label for="f-consent">Нажимая кнопку, я даю согласие на <a href="consent.html">обработку персональных данных</a> и принимаю условия <a href="privacy.html">политики конфиденциальности</a></label>
+              </div>
+            </div>
+          </div>
+          <button class="btn" type="submit">Отправить заявку</button>
+          <div class="form-alt">или напишите напрямую: <a href="https://t.me/fitrit12">@fitrit12</a></div>
+        </form>
+      </section>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer class="footer">
+      <figure class="bleed" style="--ar:16/5">
+        <img src="img/outsidetat-full.webp" alt="outsidetat" onerror="this.style.display='none'">
+      </figure>
+      <div class="footer-sub">Тату-студия в Екатеринбурге</div>
+      <a class="footer-tg" href="https://t.me/outsidetattoekat">@outsidetattoekat</a>
+      <div class="legal">
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <a href="consent.html">Согласие на обработку персональных данных</a>
+      </div>
+      <div class="dev">Сайт разработал <a href="https://tinkriskiss.github.io/portfolio-kris-mazur/" target="_blank" rel="noopener">&lt;mk&gt;</a></div>
+    </footer>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <button class="toast-close" id="toast-close" aria-label="Закрыть">×</button>
+    <div id="toast-text"></div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lb-count" id="lb-count"></div>
+    <button class="lb-close" id="lb-close" aria-label="Закрыть">×</button>
+    <button class="lb-nav lb-prev" id="lb-prev" aria-label="Назад">‹</button>
+    <img class="lb-img" id="lb-img" src="" alt="">
+    <button class="lb-nav lb-next" id="lb-next" aria-label="Вперёд">›</button>
+  </div>
+
+<script>
+/* ================= TOAST ================= */
+var toast=document.getElementById('toast'), toastText=document.getElementById('toast-text'), toastTimer=null;
+function showToast(msg, type){
+  toastText.textContent=msg;
+  toast.className='toast '+type;
+  requestAnimationFrame(function(){ toast.classList.add('show'); });
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(hideToast, 4000);
+}
+function hideToast(){ toast.classList.remove('show'); if(toastTimer){clearTimeout(toastTimer); toastTimer=null;} }
+document.getElementById('toast-close').addEventListener('click', hideToast);
+
+/* ================= СВАЙПЫ ================= */
+function attachSwipe(el, opts){
+  var sx=0, sy=0, tracking=false;
+  el.addEventListener('touchstart', function(e){
+    if(e.touches.length!==1) return;
+    sx=e.touches[0].clientX; sy=e.touches[0].clientY; tracking=true;
+  }, {passive:true});
+  el.addEventListener('touchend', function(e){
+    if(!tracking) return; tracking=false;
+    var dx=e.changedTouches[0].clientX - sx;
+    var dy=e.changedTouches[0].clientY - sy;
+    var TH=48;
+    if(Math.abs(dy)>Math.abs(dx) && Math.abs(dy)>TH){
+      if(opts.onVertical) opts.onVertical(dy>0?'down':'up');
+    } else if(Math.abs(dx)>TH){
+      if(opts.onHorizontal) opts.onHorizontal(dx>0?'right':'left');
+    }
+  }, {passive:true});
+}
+
+/* ================= ЛАЙТБОКС ================= */
+var WORKS = [];
+for(var i=1;i<=12;i++){ WORKS.push('img/work-'+String(i).padStart(2,'0')+'.webp'); }
+var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lb-img'),
+    lbCount=document.getElementById('lb-count'), cur=0;
+function showWork(n){
+  cur=(n+WORKS.length)%WORKS.length;
+  lbImg.src=WORKS[cur];
+  lbImg.style.display='block';
+  lbCount.textContent=(cur+1)+' / '+WORKS.length;
+}
+function openLB(n){ showWork(n); lb.classList.add('active'); document.body.style.overflow='hidden'; }
+function closeLB(){ lb.classList.remove('active'); document.body.style.overflow=''; }
+document.querySelectorAll('#works-grid .img-slot').forEach(function(f){
+  f.addEventListener('click', function(){ openLB(parseInt(this.getAttribute('data-i'),10)); });
+});
+document.getElementById('lb-close').addEventListener('click', closeLB);
+document.getElementById('lb-prev').addEventListener('click', function(){ showWork(cur-1); });
+document.getElementById('lb-next').addEventListener('click', function(){ showWork(cur+1); });
+lb.addEventListener('click', function(e){ if(e.target===lb) closeLB(); });
+attachSwipe(lb, {
+  onVertical:function(){ closeLB(); },
+  onHorizontal:function(dir){ dir==='left'?showWork(cur+1):showWork(cur-1); }
+});
+document.addEventListener('keydown', function(e){
+  if(!lb.classList.contains('active')) return;
+  if(e.key==='Escape') closeLB();
+  if(e.key==='ArrowLeft') showWork(cur-1);
+  if(e.key==='ArrowRight') showWork(cur+1);
+});
+
+/* ================= ФОРМА ================= */
+var BOT_TOKEN = '9082540103:AAH_6qmT-ZX24pNoSmUzHBZ4GFhp1F0k7fw';
+var CHAT_ID   = '748296626';
+
+function valid(v){ return v.replace(/\s/g,'').length >= 2; }
+
+document.getElementById('tattoo-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var nameEl=document.getElementById('f-name'), tgEl=document.getElementById('f-tg'),
+      cEl=document.getElementById('f-comment'), consentEl=document.getElementById('f-consent'),
+      btn=this.querySelector('.btn');
+  var name=nameEl.value.trim(), tg=tgEl.value.trim(), comment=cEl.value.trim();
+
+  document.getElementById('fld-name').classList.toggle('err', !valid(name));
+  document.getElementById('fld-tg').classList.toggle('err', !valid(tg));
+  document.getElementById('fld-consent').classList.toggle('err', !consentEl.checked);
+
+  if(!valid(name)){ showToast('Укажи имя (минимум 2 символа).', 'err'); return; }
+  if(!valid(tg)){ showToast('Укажи Telegram (минимум 2 символа).', 'err'); return; }
+  if(!consentEl.checked){ showToast('Подтверди согласие на обработку данных.', 'err'); return; }
+
+  var text='Заявка с лендинга outsidetat\nИмя: '+name+'\nTelegram: '+tg+(comment?'\nКомментарий: '+comment:'')+'\nСогласие: да';
+
+  btn.disabled=true; btn.textContent='Отправляю...';
+  fetch('https://api.telegram.org/bot'+BOT_TOKEN+'/sendMessage',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({chat_id:CHAT_ID, text:text, disable_web_page_preview:true})
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    if(d && d.ok){
+      showToast('Заявка отправлена. Мастер свяжется с вами в Telegram.', 'ok');
+      document.getElementById('tattoo-form').reset();
+    } else {
+      showToast('Не удалось отправить. Напишите напрямую: @fitrit12', 'err');
+    }
+  })
+  .catch(function(){
+    showToast('Ошибка сети. Напишите напрямую: @fitrit12', 'err');
+  })
+  .finally(function(){ btn.disabled=false; btn.textContent='Отправить заявку'; });
+});
+</script>
+</body>
+</html>
