@@ -21,8 +21,8 @@ body{background:var(--bg);color:var(--light);font-family:'Inter',system-ui,sans-
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 
 /* ---------- ВЕРХНЕЕ ИЗОБРАЖЕНИЕ ---------- */
-.top-img{position:relative;width:1467px;max-width:100%;margin:0 auto;aspect-ratio:1467/440;display:block}
-.top-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.top-img{position:relative;width:1467px;max-width:100%;margin:0 auto;display:block}
+.top-img img{width:100%;height:auto;display:block}
 
 /* ---------- FULL-BLEED ---------- */
 .bleed{position:relative;width:100%;display:block;aspect-ratio:var(--ar,16/5);background:var(--bg);margin-top:20px}
@@ -118,8 +118,9 @@ body{background:var(--bg);color:var(--light);font-family:'Inter',system-ui,sans-
 .field textarea{min-height:96px;resize:vertical}
 .field input:focus,.field textarea:focus{border-color:var(--coral)}
 .field.err input,.field.err textarea{border-color:var(--coral)}
-.checkbox-wrap{display:flex;justify-content:center;margin:20px 0 24px}
-.checkbox-field{display:flex;align-items:flex-start;gap:8px;font-size:8px;line-height:1.5;color:rgba(219,221,218,.6);max-width:320px}
+.checkbox-wrap{display:flex;justify-content:flex-start;margin:20px 0 24px}
+.checkbox-field{display:flex;align-items:flex-start;gap:8px;font-size:9px;line-height:1.5;color:#888;width:100%}
+.checkbox-field a{color:var(--blue);text-decoration:underline}
 .checkbox-field input[type="checkbox"]{margin-top:1px;accent-color:var(--coral);cursor:pointer;flex-shrink:0;width:12px;height:12px}
 .checkbox-field label{cursor:pointer;text-align:left}
 .checkbox-field a{color:var(--blue);text-decoration:underline}
@@ -166,6 +167,14 @@ body{background:var(--bg);color:var(--light);font-family:'Inter',system-ui,sans-
   .bleed{max-width:640px;margin-left:auto;margin-right:auto}
   .cards-bg{left:50%;right:auto;transform:translateX(-50%);width:640px}
   .price-hero{max-width:640px;margin-left:auto;margin-right:auto}
+  .price-item .item-title{font-size:18px}
+  .price-item .item-price{font-size:16px}
+  .price-session .session-title{font-size:24px}
+  .price-session .session-time{font-size:24px}
+  .price-session .session-price{font-size:18px}
+  .price-session .session-note{font-size:12px}
+  .price-note{font-size:14px}
+  .price-session .session-content{left:50px;right:90px}
 }
 </style>
 </head>
@@ -324,7 +333,7 @@ body{background:var(--bg);color:var(--light);font-family:'Inter',system-ui,sans-
             </div>
           </div>
           <button class="btn" type="submit">Отправить заявку</button>
-          <div class="form-alt">или напишите напрямую: <a href="https://t.me/fitrit12">@fitrit12</a></div>
+          <div class="form-alt">или напишите напрямую: <a href="https://t.me/fitrit12" target="_blank" rel="noopener">@fitrit12</a></div>
         </form>
       </section>
     </div>
@@ -336,7 +345,7 @@ body{background:var(--bg);color:var(--light);font-family:'Inter',system-ui,sans-
         <img src="img/outsidetat-full.webp" alt="outsidetat" onerror="this.style.display='none'">
       </figure>
       <div class="footer-sub">Тату-студия в Екатеринбурге</div>
-      <a class="footer-tg" href="https://t.me/outsidetattoekat">@outsidetattoekat</a>
+      <a class="footer-tg" href="https://t.me/outsidetattoekat" target="_blank" rel="noopener">@outsidetattoekat</a>
       <div class="legal">
         <a href="privacy.html">Политика конфиденциальности</a>
         <a href="consent.html">Согласие на обработку персональных данных</a>
